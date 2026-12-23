@@ -3,3 +3,4 @@
 __pycache__/
 data/notes.json
 .DS_Store
+.idea/
