@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 
 COURSES = Path(__file__).parent / "data" / "courses.json"
 ASSIGNMENTS = Path(__file__).parent / "data" / "assignments.json"
@@ -26,9 +26,22 @@ def get_assignments(course_name: str) -> list[dict] | str:
         return f"Course '{course_name}' not found."
     return [a for a in assignments if a["course"] == course_name]
 
+def get_upcoming_deadlines(days: int) -> list[dict] | str:
+    """Return a list of upcoming deadlines in range of the days the user requested
+    use when the user wants to know his upcoming deadlines"""
+    if days <= 0:
+        return "Can't use negative days"
+    assignments = json.loads(ASSIGNMENTS.read_text(encoding="utf-8"))
+    deadline = (datetime.today() + timedelta(days=days)).strftime("%Y-%m-%d")
+    return [a for a in assignments if datetime.today().strftime("%Y-%m-%d") <= a["due"] <= deadline]
+
+
 
 if __name__ == "__main__":
     print(get_today())
     print(get_courses())
     print(get_assignments("AI-Driven Programming"))
     print(get_assignments("Math"))
+    print(get_upcoming_deadlines(13))
+    print(get_upcoming_deadlines(12))
+    print(get_upcoming_deadlines(-1))
