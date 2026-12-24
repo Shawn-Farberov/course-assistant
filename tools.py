@@ -45,6 +45,8 @@ def add_course(name: str, lecturer: str, credits: int) -> str:
     """add a course to the courses list
     when the user mentions he signed up for a course"""
     courses = json.loads(COURSES.read_text(encoding="utf-8"))
+    if name in [c["name"] for c in courses]:
+        return f"Course '{name}' already exists."
     courses.append({"name": name, "lecturer": lecturer, "credits": credits})
     COURSES.write_text(json.dumps(courses, ensure_ascii=False, indent=2), encoding="utf-8")
     return f"Course '{name}' added."
@@ -58,6 +60,9 @@ def add_assignment(course_name: str, title: str, due_date: str, weight: int) -> 
     except ValueError:
         return f"Date '{due_date}' is not a valid date format. Use YYYY-MM-DD format."
     due_date = parsed.strftime("%Y-%m-%d")
+    courses = json.loads(COURSES.read_text(encoding="utf-8"))
+    if course_name not in [c["name"] for c in courses]:
+        return f"Course '{course_name}' not found."
     assignments = json.loads(ASSIGNMENTS.read_text(encoding="utf-8"))
     assignments.append({"course": course_name, "title": title, "due": due_date, "weight": weight})
     ASSIGNMENTS.write_text(json.dumps(assignments, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -17,9 +17,7 @@ SYSTEM_PROMPT = ("You are a curriculum personal assistant for a college student.
                  "you have access to different tools to help you answer questions. "
                  "about the students courses and assignments. "
                  "you are also capable of adding courses and assignments. "
-                 "always answer with the same language the student used. "
-                 "Dont add a course that already exists. "
-                 "don't add an assignment to a course that doesn't exist. ")
+                 "always answer with the same language the student used. ")
 
 agent = create_agent(model="claude-sonnet-4-6",
                      tools= [add_assignment,
