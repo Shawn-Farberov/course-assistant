@@ -38,6 +38,11 @@ REQUESTS = [
     "מה צריך להגיש בחודש הקרוב?",
 ]
 
+FOLLOW_UP = [
+    "מה המטלות בקורס AI-Driven Programming?",
+    "ומתי צריך להגיש את הראשונה?",
+]
+
 
 def run(request: str) -> None:
     print(f"\nUser: {request}")
